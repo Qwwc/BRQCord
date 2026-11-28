@@ -33,7 +33,9 @@
             "@webpack/patcher": ["./src/webpack/patchWebpack"],
             "@webpack/wreq.d": ["./src/webpack/wreq.d"],
             "@webpack/types": ["./src/webpack/types"],
-            "@equicordplugins/*": ["./src/equicordplugins/*"]
+            "@equicordplugins/*": ["./src/equicordplugins/*"],
+            "@brqplugins/*": ["./src/brqplugins/*"],
+            "@brq/*": ["./src/brq/*"]
         },
         "plugins": [
             // Transform paths in output .d.ts files (Include this line if you output declarations files)

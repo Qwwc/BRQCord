@@ -1369,6 +1369,13 @@ export const EquicordDevs = Object.freeze({
 } satisfies Record<string, Dev>);
 
 // iife so #__PURE__ works correctly
+export const BRQDevs = Object.freeze({
+    BRQ: {
+        name: "BRQ",
+        id: 0n
+    }
+} satisfies Record<string, Dev>);
+
 export const VencordDevsById = /* #__PURE__*/ (() =>
     Object.freeze(Object.fromEntries(
         Object.entries(Devs)

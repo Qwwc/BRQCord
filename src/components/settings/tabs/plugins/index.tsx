@@ -21,6 +21,9 @@ import "./styles.css";
 import * as DataStore from "@api/DataStore";
 import { isPluginEnabled, stopPlugin } from "@api/PluginManager";
 import { useSettings } from "@api/Settings";
+import { t, useBrqLanguage } from "@brq/i18n";
+import { BRQ_LOGO } from "@brq/logo";
+import { sectionOf,Sections } from "@brq/sections";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { Divider } from "@components/Divider";
@@ -28,7 +31,6 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
 import { SettingsTab } from "@components/settings";
-import { debounce } from "@shared/debounce";
 import { ChangeList } from "@utils/ChangeList";
 import { classNameFactory } from "@utils/css";
 import { isTruthy } from "@utils/guards";
@@ -37,7 +39,7 @@ import { Margins } from "@utils/margins";
 import { classes } from "@utils/misc";
 import { PluginTarget } from "@utils/pluginTargets";
 import { promptToRestart } from "@utils/promptToRestart";
-import { useAwaiter, useCleanupEffect, useIntersection } from "@utils/react";
+import { useAwaiter, useCleanupEffect } from "@utils/react";
 import { PluginTag, PluginTags } from "@utils/types";
 import { Alerts, lodash, Parser, React, SearchableSelect, Select, showToast, TextInput, Tooltip, useCallback, useMemo, useRef, useState } from "@webpack/common";
 import { JSX } from "react";
@@ -65,19 +67,19 @@ function ReloadRequiredCard({ required, enabledPlugins, openWarningModal, resetC
         <Card className={classes(cl("info-card"), required && "vc-warning-card")}>
             {required ? (
                 <>
-                    <Heading tag="h4">Restart required!</Heading>
+                    <Heading tag="h4">{t("Restart required!")}</Heading>
                     <Paragraph className={cl("dep-text")}>
-                        Restart now to apply new plugins and their settings
+                        {t("Restart now to apply new plugins and their settings")}
                     </Paragraph>
                     <Button variant="primary" className={cl("restart-button")} onClick={() => location.reload()}>
-                        Restart
+                        {t("Restart")}
                     </Button>
                 </>
             ) : (
                 <>
-                    <Heading tag="h4">Plugin Management</Heading>
-                    <Paragraph>Press the cog wheel or info icon to get more info on a plugin</Paragraph>
-                    <Paragraph>Plugins with a cog wheel have settings you can modify!</Paragraph>
+                    <Heading tag="h4">{t("Plugin Management")}</Heading>
+                    <Paragraph>{t("Press the cog wheel or info icon to get more info on a plugin")}</Paragraph>
+                    <Paragraph>{t("Plugins with a cog wheel have settings you can modify!")}</Paragraph>
                 </>
             )}
             {enabledPlugins.length > 0 && !required && (
@@ -89,7 +91,7 @@ function ReloadRequiredCard({ required, enabledPlugins, openWarningModal, resetC
                         return openWarningModal(null, undefined, false, enabledPlugins.length, resetCheckAndDo);
                     }}
                 >
-                    Disable All Plugins
+                    {t("Disable All Plugins")}
                 </Button>
             )}
         </Card>
@@ -105,6 +107,7 @@ const enum SearchStatus {
     VENCORD,
     NEW,
     USER_PLUGINS,
+    BRQCORD,
     API_PLUGINS
 }
 
@@ -137,7 +140,7 @@ function ExcludedPluginsList({ search }: { search: string; }) {
                         ))}
                     </ul>
                 </>
-                : "No plugins meet the search criteria."
+                : t("No plugins meet the search criteria.")
             }
         </Paragraph>
     );
@@ -145,6 +148,8 @@ function ExcludedPluginsList({ search }: { search: string; }) {
 
 export default function PluginSettings() {
     const settings = useSettings();
+    const arabic = useBrqLanguage();
+    const [openSections, setOpenSections] = useState(new Set<string>());
     const changeRef = useRef<ChangeList<string>>(null);
     const changes = changeRef.current ??= new ChangeList<string>();
 
@@ -218,6 +223,9 @@ export default function PluginSettings() {
             case SearchStatus.EQUICORD:
                 if (!PluginMeta[plugin.name].folderName.startsWith("src/equicordplugins/")) return false;
                 break;
+            case SearchStatus.BRQCORD:
+                if (!PluginMeta[plugin.name].folderName.startsWith("src/brqplugins/")) return false;
+                break;
             case SearchStatus.VENCORD:
                 if (!PluginMeta[plugin.name].folderName.startsWith("src/plugins/")) return false;
                 break;
@@ -240,6 +248,7 @@ export default function PluginSettings() {
             plugin.name.toLowerCase().includes(search.replace(/\s+/g, "")) ||
             plugin.name.match(/[A-Z]/g)?.join("").toLowerCase().includes(search) || // acronyms like BF for BetterFolders
             plugin.description.toLowerCase().includes(search) ||
+            t(plugin.description).toLowerCase().includes(search) ||
             plugin.searchTerms?.some(t => t.toLowerCase().includes(search))
         );
     }, [searchValue, search]);
@@ -263,8 +272,9 @@ export default function PluginSettings() {
 
     const handleRestartNeeded = useCallback((name: string, key: string) => changes.handleChange(`${name}:${key}`), [changes]);
 
-    const { plugins, requiredPlugins } = useMemo(() => {
+    const { plugins, grouped, requiredPlugins } = useMemo(() => {
         const plugins = [] as JSX.Element[];
+        const grouped = {} as Record<string, JSX.Element[]>;
         const requiredPlugins = [] as JSX.Element[];
 
         const showApi = searchValue.status === SearchStatus.API_PLUGINS;
@@ -278,7 +288,7 @@ export default function PluginSettings() {
 
             if (isRequired) {
                 const tooltipText = p.required || !depMap[p.name]
-                    ? "This plugin is required for Equicord to function."
+                    ? t("This plugin is required for BRQCord to function.")
                     : <PluginDependencyList deps={depMap[p.name]?.filter(d => settings.plugins[d].enabled)} />;
 
                 requiredPlugins.push(
@@ -295,7 +305,7 @@ export default function PluginSettings() {
                     </Tooltip>
                 );
             } else {
-                plugins.push(
+                const card = (
                     <PluginCard
                         onRestartNeeded={handleRestartNeeded}
                         disabled={false}
@@ -304,10 +314,19 @@ export default function PluginSettings() {
                         key={p.name}
                     />
                 );
+                plugins.push(card);
+                (grouped[sectionOf(p)] ??= []).push(card);
             }
         }
-        return { plugins, requiredPlugins };
-    }, [sortedPlugins, searchValue, newPluginsSet, depMap, settings.plugins, pluginFilter, handleRestartNeeded]);
+        return { plugins, grouped, requiredPlugins };
+    }, [sortedPlugins, searchValue, newPluginsSet, depMap, settings.plugins, pluginFilter, handleRestartNeeded, arabic]);
+
+    const expandAll = !!search || searchValue.status !== SearchStatus.ALL || searchValue.tags.length > 0;
+    const toggleSection = (id: string) => setOpenSections(prev => {
+        const next = new Set(prev);
+        if (!next.delete(id)) next.add(id);
+        return next;
+    });
 
     function resetCheckAndDo() {
         let restartNeeded = false;
@@ -362,23 +381,6 @@ export default function PluginSettings() {
         const enabledUserPlugins = enabledPlugins.filter(p => PluginMeta[p].userPlugin).length;
         return { totalStockPlugins, totalUserPlugins, enabledStockPlugins, enabledUserPlugins, enabledPlugins };
     }, [settings.plugins]);
-    const pluginsToLoad = Math.min(36, plugins.length);
-    const [visibleCount, setVisibleCount] = React.useState(pluginsToLoad);
-    const loadMore = React.useCallback(() => {
-        setVisibleCount(v => Math.min(v + pluginsToLoad, plugins.length));
-    }, [plugins.length]);
-
-    const dLoadMore = useMemo(() => debounce(loadMore, 100), [loadMore]);
-
-    const [sentinelRef, isSentinelVisible] = useIntersection();
-    React.useEffect(() => {
-        if (isSentinelVisible && visibleCount < plugins.length) {
-            dLoadMore();
-        }
-    }, [isSentinelVisible, visibleCount, plugins.length, dLoadMore]);
-
-    const visiblePlugins = plugins.slice(0, visibleCount);
-
     return (
         <SettingsTab>
             <ReloadRequiredCard required={changes.hasChanges} enabledPlugins={enabledPlugins} openWarningModal={openWarningModal} resetCheckAndDo={resetCheckAndDo} />
@@ -398,14 +400,19 @@ export default function PluginSettings() {
                 <UIElementsButton />
             </div>
 
+            <div className="vc-brq-lang">
+                <Button variant={arabic ? "primary" : "secondary"} size="small" onClick={() => settings.brqLanguage = "ar"}>عربي</Button>
+                <Button variant={arabic ? "secondary" : "primary"} size="small" onClick={() => settings.brqLanguage = "en"}>English</Button>
+            </div>
+
             <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Filters
+                {t("Filters")}
             </Heading>
 
             <ErrorBoundary noop>
                 <TextInput
                     inputClassName={cl("filter-control")}
-                    placeholder="Search for a plugin..."
+                    placeholder={t("Search for a plugin...")}
                     value={searchValue.value}
                     onChange={onSearch}
                     autoFocus
@@ -416,48 +423,54 @@ export default function PluginSettings() {
                 <div className={classes(Margins.bottom20, Margins.top8, cl("filter-controls"))}>
                     <Select
                         options={[
-                            { label: "Show All", value: SearchStatus.ALL, default: true },
-                            { label: "Show Favorites", value: SearchStatus.FAVORITES },
-                            { label: "Show Enabled", value: SearchStatus.ENABLED },
-                            { label: "Show Disabled", value: SearchStatus.DISABLED },
-                            { label: "Show Equicord", value: SearchStatus.EQUICORD },
-                            { label: "Show Vencord", value: SearchStatus.VENCORD },
-                            { label: "Show New", value: SearchStatus.NEW },
-                            hasUserPlugins && { label: "Show UserPlugins", value: SearchStatus.USER_PLUGINS },
-                            { label: "Show API Plugins", value: SearchStatus.API_PLUGINS },
+                            { label: t("Show All"), value: SearchStatus.ALL, default: true },
+                            { label: t("Show Favorites"), value: SearchStatus.FAVORITES },
+                            { label: t("Show Enabled"), value: SearchStatus.ENABLED },
+                            { label: t("Show Disabled"), value: SearchStatus.DISABLED },
+                            { label: t("Show BRQCord"), value: SearchStatus.BRQCORD },
+                            { label: t("Show Equicord"), value: SearchStatus.EQUICORD },
+                            { label: t("Show Vencord"), value: SearchStatus.VENCORD },
+                            { label: t("Show New"), value: SearchStatus.NEW },
+                            hasUserPlugins && { label: t("Show UserPlugins"), value: SearchStatus.USER_PLUGINS },
+                            { label: t("Show API Plugins"), value: SearchStatus.API_PLUGINS },
                         ].filter(isTruthy)}
                         serialize={String}
                         select={status => setSearchValue(prev => ({ ...prev, status }))}
                         isSelected={v => v === searchValue.status}
                         closeOnSelect={true}
-                        placeholder="Filter by Type"
+                        placeholder={t("Filter by Type")}
                     />
                     <SearchableSelect
                         options={PluginTags.map(tag => ({ label: tag, value: tag }))}
                         value={searchValue.tags}
                         onChange={tags => setSearchValue(prev => ({ ...prev, tags }))}
                         closeOnSelect={false}
-                        placeholder="Filter by Tags"
+                        placeholder={t("Filter by Tags")}
                         multi
                     />
                 </div>
             </ErrorBoundary>
 
-            <Heading tag="h4" className={Margins.top20}>Plugins</Heading>
+            <Heading tag="h4" className={Margins.top20}>{t("Plugins")}</Heading>
 
             {plugins.length || requiredPlugins.length
                 ? (
-                    <>
-                        <div className={cl("grid")}>
-                            {visiblePlugins.length
-                                ? visiblePlugins
-                                : <Paragraph>No plugins meet the search criteria.</Paragraph>
-                            }
-                        </div>
-                        {visibleCount < plugins.length && (
-                            <div ref={sentinelRef} style={{ height: 32 }} />
-                        )}
-                    </>
+                    plugins.length
+                        ? Sections.filter(sec => grouped[sec.id]).map(sec => {
+                            const open = expandAll || openSections.has(sec.id);
+                            return (
+                                <div key={sec.id} className="vc-brq-section">
+                                    <div className="vc-brq-section-header" role="button" onClick={() => toggleSection(sec.id)}>
+                                        <span className={classes("vc-brq-section-arrow", open && "open")}>▶</span>
+                                        {sec.id === "brq" && <img src={BRQ_LOGO} alt="" width={22} height={22} />}
+                                        <span className="vc-brq-section-title">{arabic ? sec.ar : sec.en}</span>
+                                        <span className="vc-brq-section-count">{grouped[sec.id].length}</span>
+                                    </div>
+                                    {open && <div className={cl("grid")}>{grouped[sec.id]}</div>}
+                                </div>
+                            );
+                        })
+                        : <Paragraph>{t("No plugins meet the search criteria.")}</Paragraph>
                 )
                 : <ExcludedPluginsList search={search} />
             }
@@ -465,13 +478,13 @@ export default function PluginSettings() {
             <Divider className={Margins.top20} />
 
             <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Required Plugins
+                {t("Required Plugins")}
             </Heading>
 
             <div className={cl("grid")}>
                 {requiredPlugins.length
                     ? requiredPlugins
-                    : <Paragraph>No plugins meet the search criteria.</Paragraph>
+                    : <Paragraph>{t("No plugins meet the search criteria.")}</Paragraph>
                 }
             </div>
         </SettingsTab >
@@ -481,7 +494,7 @@ export default function PluginSettings() {
 export function PluginDependencyList({ deps }: { deps: string[]; }) {
     return (
         <>
-            <Paragraph>This plugin is required by:</Paragraph>
+            <Paragraph>{t("This plugin is required by:")}</Paragraph>
             {deps.map((dep: string) => <Paragraph key={dep} className={cl("dep-text")}>{dep}</Paragraph>)}
         </>
     );

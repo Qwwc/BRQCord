@@ -1,0 +1,53 @@
+.vc-addon-note,
+.vc-plugin-modal-info p,
+.vc-plugins-setting-description,
+.vc-brq-section-title {
+    unicode-bidi: plaintext;
+}
+
+.vc-brq-section {
+    margin-top: 12px;
+}
+
+.vc-brq-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--background-base-lower, var(--background-secondary));
+    color: var(--header-primary, var(--text-default));
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.vc-brq-section-header:hover {
+    background: var(--background-mod-subtle, var(--background-modifier-hover));
+}
+
+.vc-brq-section-count {
+    margin-inline-start: auto;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.vc-brq-section-arrow {
+    transition: transform 0.15s;
+}
+
+.vc-brq-section-arrow.open {
+    transform: rotate(90deg);
+}
+
+.vc-brq-section .vc-plugins-grid {
+    margin-top: 8px;
+}
+
+.vc-brq-lang {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}

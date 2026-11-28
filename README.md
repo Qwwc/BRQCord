@@ -1,128 +1,52 @@
-# [<img src="./browser/icon.png" width="40" align="left" alt="Equicord">](https://github.com/Equicord/Equicord) Equicord
+<div align="center">
 
-[![Equibop](https://img.shields.io/badge/Equibop-grey?style=flat)](https://github.com/Equicord/Equibop)
-[![Tests](https://github.com/Equicord/Equicord/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Equicord/Equicord/actions/workflows/test.yml)
-[![Discord](https://img.shields.io/discord/1173279886065029291.svg?color=768AD4&label=Discord&logo=discord&logoColor=white)](https://equicord.org/discord)
+<img src="./src/brq/assets/brq-logo.png" width="96" alt="BRQCord">
 
-Equicord is a fork of [Vencord](https://github.com/Vendicated/Vencord), with over 300+ plugins.
+# BRQCord
 
-You can join our [Discord server](https://equicord.org/discord) for commits, changes, chatting, or even support.
+**مود لديسكورد مبني على [Vencord](https://github.com/Vendicated/Vencord) و [Equicord](https://github.com/Equicord/Equicord)**
 
-### Included Plugins
+A Discord client mod with 370+ plugins, an Arabic interface and its own BRQ plugins.
 
-Our included plugins can be found [here](https://equicord.org/plugins).
+### [⬇️ تحميل BRQCord للويندوز / Download for Windows](../../releases/latest/download/BRQCordInstaller.exe)
 
-## Installing / Uninstalling
+</div>
 
-Windows
+## التثبيت
 
-| | X64 | ARM64 |
-| --- | --- | --- |
-| GUI | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl.exe) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl-arm64.exe) |
-| CLI | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/EquilotlCli.exe) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/EquilotlCli-arm64.exe) |
+1. حمّل **BRQCordInstaller.exe** من الرابط فوق.
+2. شغّله. إذا طلع لك تحذير Windows SmartScreen اضغط **More info** ثم **Run anyway** (البرنامج غير موقّع رقمياً).
+3. اختر نسخ ديسكورد اللي تبيها (Discord / PTB / Canary) واضغط **تثبيت / تحديث**.
+4. ديسكورد بيفتح لحاله، وبتلقى قسم **BRQCord** في الإعدادات.
 
-MacOS
+**التحديث:** شغّل المثبّت مرة ثانية واضغط **تثبيت / تحديث**.
+**الإزالة:** شغّل المثبّت واضغط **إزالة**، وديسكورد يرجع مثل ما كان.
 
-| | Universal | X64 | ARM64 |
-| --- | --- | --- | --- |
-| GUI | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl.dmg) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl-x64.dmg) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl-arm64.dmg) |
-| CLI | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/EquilotlCli-universal) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/EquilotlCli-x64) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/EquilotlCli-arm64) |
+## المميزات
 
-The CLI builds are plain binaries, so run `chmod +x <file>` after downloading.
+- **كل بلقنز Vencord و Equicord** مرتّبة في أقسام (الفويس، الشات، الخصوصية، الشكل...).
+- **واجهة عربية**: وصف كل البلقنز وإعداداتها مترجم، مع زر تبديل عربي / English.
+- **لوحة BRQ** فوق يمين: ثبّت بلقنزك المفضّلة وشغّلها أو طفّها بضغطة.
+- **بلقنز BRQ:**
+  - **FakeDeafen**: زر يطلّعك مسوّي دفن للناس وأنت تسمع.
+  - **QuestTasks**: زر "اختصار مهام" يكمّل المهام المتاحة عن طريق Questify.
+  - **DesignMode**: زر "وضع التعديل" تعدّل فيه أي نص على شاشتك (يطلع عندك بس).
+  - **TestMessages**: أمر `/testmsg` يعرض رسالة تجريبية عليها علامة واضحة (عندك بس).
+  - **BRQInfo**: أمر `/brq` يعرض عدد البلقنز.
 
-Linux
+## تنبيه
 
-| | X64 | ARM64 |
-| --- | --- | --- |
-| Combined GUI | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl-arm64) |
-| X11 GUI | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl-x11) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl-x11-arm64) |
-| Wayland GUI | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl-wayland) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/Equilotl-wayland-arm64) |
-| CLI | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/EquilotlCli-linux) | [Download](https://github.com/Equicord/Equilotl/releases/latest/download/EquilotlCli-linux-arm64) |
+تعديل عميل ديسكورد يخالف [شروط استخدام ديسكورد](https://discord.com/terms)، وبعض البلقنز (مثل تكميل المهام تلقائياً) فيها خطر أكبر على الحساب. استخدمه على مسؤوليتك.
 
-```shell
-bash -c "$(curl -sS https://raw.githubusercontent.com/Equicord/Equilotl/refs/heads/main/install.sh)"
-```
+## البناء من المصدر
 
-## Installing Equicord Devbuild
-
-### Dependencies
-
-[Git](https://git-scm.com/download) and [Node.JS LTS](https://nodejs.dev/en/) are required.
-
-Install `pnpm`:
-
-> :exclamation: This next command may need to be run as admin/root depending on your system, and you may need to close and reopen your terminal for pnpm to be in your PATH.
-
-```shell
-npm i -g pnpm
-```
-
-> :exclamation: **IMPORTANT** Make sure you aren't using an admin/root terminal from here onwards. It **will** mess up your Discord/Equicord instance and you **will** most likely have to reinstall.
-
-Clone Equicord:
-
-```shell
-git clone https://github.com/Equicord/Equicord
-cd Equicord
-```
-
-Install dependencies:
-
-```shell
+```sh
 pnpm install --frozen-lockfile
+pnpm build            # نسخة للتطوير
+powershell -ExecutionPolicy Bypass -File installer/build.ps1 -Repo <owner>/BRQCord   # ملفات الإصدار في release/
 ```
 
-Build Equicord:
+## الرخصة والشكر
 
-```shell
-pnpm build
-```
-
-Inject Equicord into your desktop client:
-
-```shell
-pnpm inject
-```
-
-Build Equicord for web:
-
-```shell
-pnpm buildWeb
-```
-
-After building Equicord's web extension, locate the appropriate ZIP file in the `dist` directory and follow your browser’s guide for installing custom extensions, if supported.
-
-Note: Firefox extension zip requires Firefox for developers
-
-## Credits
-
-Thank you to [Vendicated](https://github.com/Vendicated) for creating [Vencord](https://github.com/Vendicated/Vencord) & [Suncord](https://github.com/verticalsync/Suncord) by [verticalsync](https://github.com/verticalsync) for helping when needed.
-
-## Star History
-
-<a href="https://star-history.com/#Equicord/Equicord&Timeline">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Equicord/Equicord&type=Timeline&theme=dark&sealed_token=64drv2U7WiV6dQ5VRbOZdxHT3mRzxUzhVvfm5qt1VRpGjVPje0PbObjibX2FYe4zd-h36lCAGZ873gAgb_5_tAzUBixUVbtaLHqy1fNH6PkQP_PqPdKztatlI2s17T9IUFzRyhYynmJ1-H4idFFzEAMN1gRZlVvvmJ71P0LovJPOIqTT7uHIubWcHzxC" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Equicord/Equicord&type=Timeline&sealed_token=64drv2U7WiV6dQ5VRbOZdxHT3mRzxUzhVvfm5qt1VRpGjVPje0PbObjibX2FYe4zd-h36lCAGZ873gAgb_5_tAzUBixUVbtaLHqy1fNH6PkQP_PqPdKztatlI2s17T9IUFzRyhYynmJ1-H4idFFzEAMN1gRZlVvvmJ71P0LovJPOIqTT7uHIubWcHzxC" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Equicord/Equicord&type=Timeline&sealed_token=64drv2U7WiV6dQ5VRbOZdxHT3mRzxUzhVvfm5qt1VRpGjVPje0PbObjibX2FYe4zd-h36lCAGZ873gAgb_5_tAzUBixUVbtaLHqy1fNH6PkQP_PqPdKztatlI2s17T9IUFzRyhYynmJ1-H4idFFzEAMN1gRZlVvvmJ71P0LovJPOIqTT7uHIubWcHzxC" />
-  </picture>
-</a>
-
-## Disclaimer
-
-Discord is trademark of Discord Inc., and solely mentioned for the sake of descriptivity.
-Mentioning it does not imply any affiliation with or endorsement by Discord Inc.
-Vencord is not connected to Equicord and as such, all donation links go to Vendicated's donation link.
-
-<details>
-<summary>Using Equicord violates Discord's terms of service</summary>
-
-Client modifications are against Discord’s Terms of Service.
-
-However, Discord is pretty indifferent about them and there are no known cases of users getting banned for using client mods! So you should generally be fine if you don’t use plugins that implement abusive behaviour. But no worries, all inbuilt plugins are safe to use!
-
-Regardless, if your account is essential to you and getting disabled would be a disaster for you, you should probably not use any client mods (not exclusive to Equicord), just to be safe.
-
-Additionally, make sure not to post screenshots with Equicord in a server where you might get banned for it.
-
-</details>
+BRQCord مرخّص تحت [GPL-3.0-or-later](./LICENSE).
+مبني على عمل [Vendicated و مطوّري Vencord](https://github.com/Vendicated/Vencord) و [فريق Equicord](https://github.com/Equicord/Equicord). كل الحقوق الأصلية محفوظة لأصحابها.

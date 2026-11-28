@@ -61,7 +61,7 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
         { type: "separator" },
         {
             id: "equicord",
-            label: "Equicord",
+            label: "BRQCord",
             submenu: [
                 {
                     label: "About Equicord",
@@ -85,7 +85,7 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                                 return notify(window, "Update Failed", "Failed to apply the update for Equicord.");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching Equicord to apply the update.");
+                            await notify(window, "Update Successful", "Now relaunching BRQCord to apply the update.");
                             app.relaunch();
                             app.exit();
                         } catch (e) {

@@ -135,7 +135,7 @@ async function runUpdateCheck() {
                 notifiedForUpdatesThisSession = true;
 
                 showNotice(
-                    "Equicord has been updated!",
+                    "BRQCord has been updated!",
                     "Restart",
                     relaunch
                 );
@@ -147,7 +147,7 @@ async function runUpdateCheck() {
         notifiedForUpdatesThisSession = true;
 
         showNotice(
-            "A new version of Equicord is available!",
+            "A new version of BRQCord is available!",
             "View Update",
             () => openSettingsTabModal(UpdaterTab!)
         );

@@ -40,6 +40,7 @@ export type SettingsPluginUiElements = {
 };
 
 export interface Settings {
+    brqLanguage: "ar" | "en";
     autoUpdate: boolean;
     autoUpdateNotification: boolean;
     useQuickCss: boolean;
@@ -105,6 +106,7 @@ export interface Settings {
 }
 
 const DefaultSettings: Settings = {
+    brqLanguage: "ar",
     autoUpdate: true,
     autoUpdateNotification: true,
     useQuickCss: true,
