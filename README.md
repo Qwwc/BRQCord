@@ -10,6 +10,8 @@ A Discord client mod with 370+ plugins, an Arabic interface and its own BRQ plug
 
 ### [⬇️ تحميل BRQCord للويندوز / Download for Windows](../../releases/latest/download/BRQCordInstaller.exe)
 
+[![Discord](https://img.shields.io/badge/سيرفر_الدعم-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/yCeYx44ckj)
+
 </div>
 
 ## التثبيت
@@ -33,6 +35,10 @@ A Discord client mod with 370+ plugins, an Arabic interface and its own BRQ plug
   - **DesignMode**: زر "وضع التعديل" تعدّل فيه أي نص على شاشتك (يطلع عندك بس).
   - **TestMessages**: أمر `/testmsg` يعرض رسالة تجريبية عليها علامة واضحة (عندك بس).
   - **BRQInfo**: أمر `/brq` يعرض عدد البلقنز.
+
+## الدعم
+
+عندك مشكلة أو اقتراح؟ ادخل [سيرفر الدعم على ديسكورد](https://discord.gg/yCeYx44ckj).
 
 ## تنبيه
 

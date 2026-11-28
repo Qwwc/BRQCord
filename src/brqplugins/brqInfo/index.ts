@@ -6,6 +6,7 @@
 
 import { sendBotMessage } from "@api/Commands";
 import { isPluginEnabled, plugins } from "@api/PluginManager";
+import { BRQ_INVITE_URL } from "@brq/links";
 import { BRQDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
@@ -22,7 +23,8 @@ export default definePlugin({
                 const names = Object.keys(plugins);
                 const enabled = names.filter(isPluginEnabled).length;
                 sendBotMessage(ctx.channel.id, {
-                    content: `**BRQCord** is running. ${names.length} plugins loaded, ${enabled} enabled.`
+                    content: `**BRQCord** is running. ${names.length} plugins loaded, ${enabled} enabled.
+Support server: ${BRQ_INVITE_URL}`
                 });
             }
         }

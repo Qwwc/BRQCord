@@ -142,3 +142,12 @@
     border-radius: 8px;
     font-weight: 600;
 }
+
+.vc-brq-panel-support {
+    margin-inline-start: auto;
+    font-size: 12px;
+}
+
+.vc-brq-panel-support + .vc-brq-panel-x {
+    margin-inline-start: 0;
+}

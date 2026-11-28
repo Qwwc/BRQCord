@@ -38,6 +38,7 @@ export default {
     "Adds a Task Shortcut button to the BRQ panel that completes your available quests in one click using Questify.": "يضيف زر \"اختصار مهام\" في لوحة BRQ يكمّل المهام (الكويستات) المتاحة بضغطة وحدة باستخدام Questify.",
     "Plugins pinned to the BRQ panel.": "البلقنز المثبّتة في لوحة BRQ.",
     "Task Shortcut": "اختصار مهام",
+    "Support server": "سيرفر الدعم",
     "Edit Mode": "وضع التعديل",
     "Adds an Edit Mode switch to the BRQ panel that lets you edit any text on your screen locally, like channel names. Only you see the changes and they go away on reload.": "يضيف زر \"وضع التعديل\" في لوحة BRQ يخليك تعدّل أي نص على شاشتك مثل أسماء الرومات. التعديل يطلع عندك بس ويروح إذا أعدت التحميل.",
     "Pinned plugins": "البلقنز المثبّتة",

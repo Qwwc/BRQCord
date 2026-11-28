@@ -9,12 +9,14 @@ import "./styles.css";
 import { isPluginEnabled, pluginRequiresRestart, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
 import { definePluginSettings, Settings, useSettings } from "@api/Settings";
 import { t } from "@brq/i18n";
+import { BRQ_INVITE, BRQ_INVITE_URL } from "@brq/links";
 import { BRQ_LOGO } from "@brq/logo";
 import { isDesignModeOn, setDesignMode } from "@brqplugins/designMode";
 import { runQuestTasks } from "@brqplugins/questTasks";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Switch } from "@components/Switch";
 import { BRQDevs } from "@utils/constants";
+import { openInviteModal } from "@utils/discord";
 import { promptToRestart } from "@utils/promptToRestart";
 import definePlugin, { OptionType, Plugin } from "@utils/types";
 import { createRoot, React, showToast, useEffect, useRef, useState } from "@webpack/common";
@@ -83,6 +85,10 @@ function Panel({ onClose }: { onClose(): void; }) {
             <div className="vc-brq-panel-header">
                 <img src={BRQ_LOGO} alt="" width={26} height={26} />
                 <span>BRQCord</span>
+                <button
+                    className="vc-brq-panel-pin vc-brq-panel-support"
+                    onClick={() => openInviteModal(BRQ_INVITE).catch(() => VencordNative.native.openExternal(BRQ_INVITE_URL))}
+                >{t("Support server")}</button>
                 <button className="vc-brq-panel-x" onClick={onClose}>✕</button>
             </div>
 

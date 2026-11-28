@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
+import { BRQ_INVITE } from "@brq/links";
 import { Button, ButtonProps } from "@components/Button";
 import { Heart } from "@components/Heart";
 import { OpenExternalIcon } from "@components/Icons";
@@ -57,7 +58,7 @@ export function InviteButton({
             {...props}
             onClick={async e => {
                 e.preventDefault();
-                openInviteModal("wKgT9j2xfN").catch(() =>
+                openInviteModal(BRQ_INVITE).catch(() =>
                     showToast({ text: "Invalid or expired invite" }),
                 );
             }}
